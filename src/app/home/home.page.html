@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Registro Académico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="form-container">
+    <div class="header-section">
+      <h2>Formulario de Inscripción</h2>
+      <p>Completa tus datos para el ciclo 2026</p>
+    </div>
+
+    <ion-list lines="none">
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Nombre Completo</ion-label>
+        <ion-input [(ngModel)]="registro.nombre" type="text" placeholder="Ej. Juan Pérez" helperText="Campo obligatorio"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Correo Electrónico</ion-label>
+        <ion-input [(ngModel)]="registro.email" type="email" placeholder="usuario@universidad.edu"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Carrera Destino</ion-label>
+        <ion-select [(ngModel)]="registro.carrera" placeholder="Selecciona una opción">
+          <ion-select-option value="ing">Ingeniería de Software</ion-select-option>
+          <ion-select-option value="dis">Diseño Digital</ion-select-option>
+          <ion-select-option value="adm">Administración</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-toggle">
+        <ion-label>Recibir notificaciones</ion-label>
+        <ion-toggle [(ngModel)]="registro.notificaciones" color="success"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" shape="round" class="ion-margin-top" (click)="onSubmit()">
+      Registrar Datos
+    </ion-button>
+
+    <div class="result-card" *ngIf="enviado">
+      <ion-icon name="checkmark-circle" color="success"></ion-icon>
+      <h3>Resumen del Registro</h3>
+      <p><strong>Estudiante:</strong> {{ registro.nombre }}</p>
+      <p><strong>Email:</strong> {{ registro.email }}</p>
+      <p><strong>Programa:</strong> {{ registro.carrera || 'No seleccionada' }}</p>
+      <p><strong>Alertas:</strong> {{ registro.notificaciones ? 'Activadas' : 'Desactivadas' }}</p>
+    </div>
+  </div>
+</ion-content>

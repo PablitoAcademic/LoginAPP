@@ -1,0 +1,102 @@
+.login-background {
+  // Gradiente profesional de fondo
+  --background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+}
+
+.logo-container {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+
+  ion-icon {
+    font-size: 80px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    span { color: #00d2ff; }
+  }
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95); // Efecto semi-transparente
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+
+  h2 { font-weight: 700; color: #333; }
+  p { color: #777; margin-bottom: 30px; }
+}
+
+.login-item {
+  --background: #f0f2f5;
+  --border-radius: 15px;
+  margin-bottom: 15px;
+  ion-icon { color: #2575fc; margin-right: 10px; }
+}
+
+.login-btn {
+  --background: #2575fc;
+  --box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+  margin-top: 25px;
+  height: 50px;
+  font-weight: 600;
+}
+
+.footer-links {
+  margin-top: 20px;
+  a { text-decoration: none; font-size: 0.9rem; color: #2575fc; }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+  border: 1px solid #ffcdd2;
+  
+  ion-icon {
+    margin-right: 8px;
+    font-size: 1.2rem;
+  }
+}
+
+.footer-links {
+  margin-top: 20px;
+  p { 
+    cursor: pointer; 
+    font-size: 0.9rem; 
+    color: #2575fc; 
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+// Estilo para la alerta (esto va en global.scss si quieres que se vea en toda la app)
+.custom-alert {
+  --background: #ffffff;
+  --header-color: #2575fc;
+  button {
+    color: #2575fc !important;
+  }
+}
